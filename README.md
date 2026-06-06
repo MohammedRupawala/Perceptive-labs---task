@@ -120,12 +120,17 @@ curl -X POST http://localhost:8000/parse \
 
 #### Response body (`200 OK`)
 
+This is the full response for the sample invoice `Sales_2946.pdf` with `use_ai=true`:
+
 ```json
 {
   "BillingParty": {
     "CompanyName": "HONESTFALCON RESOURCES PVT LTD (JAMNAGAR)",
     "ContactDetails": {
-      "Phone": ["9138940796", "8059641111"],
+      "Phone": [
+        "9138940796",
+        "8059641111"
+      ],
       "Email": "honestfalconresources5@gmail.com",
       "Website": null
     },
@@ -133,7 +138,7 @@ curl -X POST http://localhost:8000/parse \
   },
   "Recipient": {
     "Name": "SANMATI COAL & COKES PRIVATE LIMITED",
-    "CustomerID": "24AAARCS6957L1ZG",
+    "CustomerID": "24AARCS6957L1ZG",
     "Address": "B 507, SYNERGY OPP COMMERCE HOUSE, NR VODAPHONE CORPORATE ROAD, PRAHLAD NAGAR, Ahmedabad, Gujarat-380015"
   },
   "BillSummary": {
@@ -143,7 +148,75 @@ curl -X POST http://localhost:8000/parse \
     "BillingPeriod": null
   },
   "ChargesBreakdown": {
-    "LineItems": []
+    "LineItems": [
+      {
+        "Description": "Imported Coal (Indonesia)",
+        "HSN": "27011920",
+        "Quantity": "40.210 MTS",
+        "Rate": "4450.00",
+        "Amount": 178934.5
+      }
+    ],
+    "Subtotal": 178934.5,
+    "TaxesAndFees": [
+      {
+        "TaxType": "CGST",
+        "Rate": "2.5%",
+        "Amount": 4473.36
+      },
+      {
+        "TaxType": "SGST",
+        "Rate": "2.5%",
+        "Amount": 4473.36
+      },
+      {
+        "TaxType": "Compensation Cess",
+        "Rate": "Rs.400 per MT",
+        "Amount": 16084
+      },
+      {
+        "TaxType": "TCS",
+        "Rate": "1%",
+        "Amount": 2040
+      }
+    ],
+    "DiscountsOrCredits": [],
+    "RoundOff": -0.22,
+    "TotalAmountDue": 206005,
+    "AmountInWords": "Two Lakh Six Thousand Five Only"
+  },
+  "PaymentInformation": {
+    "AcceptedPaymentMethods": [
+      "Bank Transfer (HDFC BANK)"
+    ],
+    "BankDetails": {
+      "AccountHolderName": "HONEST FALCON RESOURCES PVT LTD",
+      "BankName": "HDFC BANK",
+      "AccountNumber": "99953000000006",
+      "Branch": "NICHOLSON ROAD, AMBALA CANTT",
+      "IFSC": "HDFC0000131",
+      "SWIFTCode": null
+    },
+    "ReferenceCodes": [
+      "Invoice 2946",
+      "e-Way Bill No 671916076135",
+      "GSTIN 24AAGCH8484E1ZF"
+    ],
+    "LatePaymentPenalty": null,
+    "PaymentInstructions": "Please remit payment to the above HDFC BANK account referencing the invoice number."
+  },
+  "FlagsAndNotes": {
+    "OverdueAmount": null,
+    "PreviousBalance": null,
+    "UnusualCharges": [
+      "Compensation Cess @ Rs.400/MT",
+      "TCS @ 1%"
+    ],
+    "ImportantNotices": [
+      "Computer Generated Invoice",
+      "Subject to Jamnagar jurisdiction",
+      "Declaration: invoice shows actual price of goods"
+    ]
   }
 }
 ```
